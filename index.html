@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1221">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="복기 스터디">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>복기 스터디</title>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--panel:#101728;--muted:#9aa7bb;--green:#10b98b;--purple:#b49aff;--orange:#f0a34c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7fb;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));}
+main{max-width:620px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 14px}.top h1{font-size:23px;margin:0}.sub{color:var(--muted);font-size:13px}.hero{background:linear-gradient(145deg,#171b31,#101728);border:1px solid #222b40;border-radius:22px;padding:22px 18px;text-align:center;margin-bottom:14px}.complete{font-size:13px;color:#67d9b6;margin-bottom:15px}.hero h2{font-size:22px;margin:0 0 9px}.hero .big{font-size:19px;color:var(--purple);font-weight:750;margin:0 0 7px}.hero p{color:#aab4c5;margin:0;font-size:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.stat{padding:15px;border-radius:15px;text-align:center}.stat strong{display:block;font-size:22px}.stat span{font-size:12px;opacity:.8}.total{background:#073b35;color:#70e2c1}.streak{background:#48271d;color:#ffc16b}.section{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.section h3{margin:0;font-size:18px}.monthnav{display:flex;align-items:center;gap:12px;color:#cbd4e2}.monthnav button{background:#202b3e;border:0;color:white;border-radius:9px;padding:6px 11px;font-size:18px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.weekday{text-align:center;color:#9ba8bb;font-size:12px;padding:5px 0}.day{min-height:48px;border-radius:12px;background:#1b2638;display:flex;align-items:center;justify-content:center;font-size:14px;color:#c9d2e0;position:relative}.day.done{background:#0eae83;color:white;font-weight:700}.day.today{outline:2px solid #b49aff;outline-offset:1px}.day.blank{background:transparent}.day small{position:absolute;bottom:3px;font-size:9px;opacity:.8}.panel{background:var(--panel);border:1px solid #202b40;border-radius:18px;padding:16px;margin-top:14px}.panel h3{margin:0 0 14px;font-size:17px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:12px;color:#aab6c9;margin-bottom:6px}input,select,textarea{width:100%;border:1px solid #303d55;background:#0b1220;color:#f5f7fb;border-radius:11px;padding:12px;font-size:15px;min-width:0}textarea{resize:vertical;min-height:68px}.full{grid-column:1/-1}.primary{width:100%;border:0;background:#10b98b;color:#06251d;font-weight:800;border-radius:13px;padding:14px;font-size:16px;margin-top:12px}.secondary{border:1px solid #35435c;background:#182338;color:#dce5f3;border-radius:10px;padding:9px 12px}.records{display:flex;flex-direction:column;gap:8px}.record{background:#0b1220;border-radius:12px;padding:12px;display:flex;justify-content:space-between;gap:12px}.record b{font-size:14px}.record small{display:block;color:#9ba8bb;margin-top:4px}.record button{border:0;background:transparent;color:#f18b8b;font-size:12px}.empty{color:#8f9bb0;text-align:center;padding:15px;font-size:13px}.foot{color:#748198;font-size:11px;text-align:center;margin:18px 0 5px;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div><h1>복기 스터디</h1><div class="sub">매일 쌓이는 나의 공부 기록</div></div><button class="secondary" id="todayBtn">오늘 기록</button></div>
+  <section class="hero">
+    <div class="complete" id="completeLabel">● 오늘의 스터디</div>
+    <h2 id="heroTitle">오늘도 한 걸음 성장하기</h2>
+    <div class="big" id="heroPages">오늘 복기 0장 공부했어</div>
+    <p id="heroTime">기록을 추가하면 공부 시간이 표시돼</p>
+  </section>
+  <div class="stats">
+    <div class="stat total"><strong id="totalDays">0일</strong><span>총 완료</span></div>
+    <div class="stat streak"><strong id="streakDays">0일</strong><span>연속 기록</span></div>
+  </div>
+  <div class="section"><h3 id="monthTitle">월간 스터디 달력</h3><div class="monthnav"><button id="prevMonth" aria-label="이전 달">‹</button><button id="nextMonth" aria-label="다음 달">›</button></div></div>
+  <div class="calendar" id="calendar"></div>
+  <section class="panel" id="entryPanel">
+    <h3>오늘 공부 기록 추가</h3>
+    <div class="formgrid">
+      <div><label for="date">날짜</label><input id="date" type="date"></div>
+      <div><label for="subject">공부 종류</label><select id="subject"><option>복기</option><option>차트 공부</option><option>홀덤</option><option>독서</option><option>기타</option></select></div>
+      <div><label for="pages">공부한 장수</label><input id="pages" type="number" min="0" step="1" placeholder="예: 37"></div>
+      <div><label for="minutes">공부 시간 (분)</label><input id="minutes" type="number" min="0" step="1" placeholder="예: 40"></div>
+      <div class="full"><label for="memo">메모 (선택)</label><textarea id="memo" placeholder="오늘 공부하며 알게 된 점..."></textarea></div>
+    </div>
+    <button class="primary" id="saveBtn">공부 기록 저장하기</button>
+  </section>
+  <section class="panel">
+    <div class="section" style="margin:0 0 12px"><h3 id="recordsTitle">선택한 날짜 기록</h3><span class="sub" id="daySummary"></span></div>
+    <div class="records" id="records"></div>
+  </section>
+  <div class="foot">기록은 현재 아이폰 브라우저에 저장됩니다.<br>브라우저 데이터 삭제 또는 기기 변경 시 기록이 사라질 수 있으니 주기적으로 백업하세요.</div>
+</main>
+<script>
+const KEY='bokgi-study-v1';
+let entries=JSON.parse(localStorage.getItem(KEY)||'[]');
+let view=new Date(), selected=iso(new Date());
+const $=id=>document.getElementById(id);
+function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function dayEntries(day){return entries.filter(e=>e.date===day)}
+function sums(list){return list.reduce((a,e)=>({pages:a.pages+(+e.pages||0),minutes:a.minutes+(+e.minutes||0)}),{pages:0,minutes:0})}
+function render(){
+ const today=iso(new Date()), todayList=dayEntries(today), ts=sums(todayList);
+ $('completeLabel').textContent=todayList.length?'✓ 오늘 스터디 완료!':'● 오늘의 스터디';
+ $('heroTitle').textContent=todayList.length?'오늘 스터디 완료!':'오늘도 한 걸음 성장하기';
+ $('heroPages').textContent=`오늘 복기 ${ts.pages}장 공부했어`;
+ $('heroTime').textContent=ts.minutes?`총 ${ts.minutes}분 공부했어 · 장당 평균 ${ts.pages?Math.floor(ts.minutes*60/ts.pages/60)+'분 '+Math.floor((ts.minutes*60/ts.pages)%60)+'초':'-'} 걸렸어`:'기록을 추가하면 공부 시간이 표시돼';
+ const days=[...new Set(entries.map(e=>e.date))].sort();
+ $('totalDays').textContent=days.length+'일';
+ let streak=0, cursor=new Date(); 
+ while(dayEntries(iso(cursor)).length){streak++;cursor.setDate(cursor.getDate()-1)}
+ $('streakDays').textContent=streak+'일';
+ renderCalendar();renderRecords();
+}
+function renderCalendar(){
+ const y=view.getFullYear(),m=view.getMonth(),first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
+ $('monthTitle').textContent=`${y}년 ${m+1}월 스터디 달력`;
+ const cal=$('calendar');cal.innerHTML='';
+ ['일','월','화','수','목','금','토'].forEach(w=>{let el=document.createElement('div');el.className='weekday';el.textContent=w;cal.append(el)});
+ for(let i=0;i<first;i++){let el=document.createElement('div');el.className='day blank';cal.append(el)}
+ for(let d=1;d<=last;d++){
+  const key=iso(new Date(y,m,d)), list=dayEntries(key), el=document.createElement('button');
+  el.className='day'+(list.length?' done':'')+(key===iso(new Date())?' today':'');el.textContent=d+(list.length?' ✓':'');
+  el.style.border='0';el.addEventListener('click',()=>{selected=key;$('date').value=key;renderRecords()});cal.append(el);
+ }
+}
+function renderRecords(){
+ $('recordsTitle').textContent=selected+' 기록';
+ const list=dayEntries(selected), total=sums(list);$('daySummary').textContent=list.length?`${total.pages}장 · ${total.minutes}분`:'';
+ const wrap=$('records');wrap.innerHTML='';
+ if(!list.length){wrap.innerHTML='<div class="empty">이 날짜에는 아직 기록이 없어.</div>';return}
+ list.forEach(e=>{
+  const div=document.createElement('div');div.className='record';
+  const left=document.createElement('div'), b=document.createElement('b'), small=document.createElement('small');
+  b.textContent=`${e.subject} · ${e.pages||0}장 · ${e.minutes||0}분`;small.textContent=e.memo||'메모 없음';left.append(b,small);
+  const del=document.createElement('button');del.textContent='삭제';del.onclick=()=>{if(confirm('이 기록을 삭제할까?')){entries=entries.filter(x=>x.id!==e.id);save()}};
+  div.append(left,del);wrap.append(div);
+ });
+}
+$('saveBtn').onclick=()=>{
+ const date=$('date').value||iso(new Date()), pages=Math.max(0,Number($('pages').value)||0), minutes=Math.max(0,Number($('minutes').value)||0);
+ if(!pages&&!minutes&&!$('memo').value.trim()){alert('공부한 장수, 시간 또는 메모 중 하나는 입력해줘.');return}
+ entries.push({id:Date.now()+Math.random(),date,subject:$('subject').value,pages,minutes,memo:$('memo').value.trim()});
+ selected=date;view=new Date(date+'T12:00:00');$('pages').value='';$('minutes').value='';$('memo').value='';save();
+};
+$('prevMonth').onclick=()=>{view.setMonth(view.getMonth()-1);renderCalendar()};
+$('nextMonth').onclick=()=>{view.setMonth(view.getMonth()+1);renderCalendar()};
+$('todayBtn').onclick=()=>{selected=iso(new Date());view=new Date();$('date').value=selected;renderCalendar();renderRecords();$('entryPanel').scrollIntoView({behavior:'smooth'})};
+$('date').value=selected;
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>

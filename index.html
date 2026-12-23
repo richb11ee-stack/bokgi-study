@@ -20,18 +20,18 @@
 <div class="field"><label>날짜</label><input id="date" type="date"></div>
 <div class="field"><label>오늘의 선택</label><div class="choices" data-k="decision"><button class="choice selected" data-v="진입">진입</button><button class="choice" data-v="관망">관망</button><button class="choice" data-v="복기만">복기만</button></div></div>
 <div class="field"><label>시장 상태</label><div class="choices" data-k="market"><button class="choice" data-v="추세">추세</button><button class="choice" data-v="횡보">횡보</button><button class="choice" data-v="저거래량">저거래량</button><button class="choice" data-v="변동성 큼">변동성 큼</button><button class="choice" data-v="불명확">불명확</button></div></div>
-<div class="field"><label>왜 지금 진입하고 싶지?</label><textarea id="reason" placeholder="예: 오를 것 같은 느낌. 어떤 근거를 보고 그렇게 느꼈지?"></textarea></div>
+<div class="field"><label>왜 지금 진입하고 싶지?</label><textarea id="reason" placeholder="오늘의 예시가 표시돼"></textarea></div>
 <div class="field"><label>지금 느끼는 감정</label><div class="choices" data-k="emotion"><button class="choice" data-v="차분함">차분함</button><button class="choice" data-v="불안">불안</button><button class="choice" data-v="조급함">조급함</button><button class="choice" data-v="흥분">흥분</button><button class="choice" data-v="복구 욕구">복구 욕구</button><button class="choice" data-v="FOMO">FOMO</button><button class="choice" data-v="지루함">지루함</button></div></div>
 <div class="field"><label>내 확신 정도: <span id="confout">5점</span></label><input id="confidence" type="range" min="1" max="10" value="5"></div>
-<div class="field"><label>내 판단을 반박하는 근거는?</label><textarea id="counter" placeholder="예: 거래량이 부족하고 가격이 횡보 중이다."></textarea></div>
-<div class="field"><label>기다릴 조건 / 진입 무효 조건</label><textarea id="condition" placeholder="예: 거래량 회복 전에는 진입하지 않는다."></textarea></div>
-<div class="question">멈춤 질문: 내가 지금 느끼는 것은 시장의 신호일까, 내 욕구일까?</div></div>
+<div class="field"><label>내 판단을 반박하는 근거는?</label><textarea id="counter" placeholder="오늘의 예시가 표시돼"></textarea></div>
+<div class="field"><label>기다릴 조건 / 진입 무효 조건</label><textarea id="condition" placeholder="오늘의 예시가 표시돼"></textarea></div>
+<div class="question" id="pauseQuestion">오늘의 멈춤 질문: 내가 보는 것은 가격의 근거일까, 내 해석일까?</div></div>
 <div class="panel"><h3>② 매매 후 — 결과와 판단 분리</h3><p class="hint">수익이어도 과정이 나쁠 수 있고, 손실이어도 판단 과정은 좋을 수 있어.</p>
 <div class="field"><label>실제 행동</label><div class="choices" data-k="action"><button class="choice" data-v="계획대로 진입">계획대로 진입</button><button class="choice" data-v="충동 진입">충동 진입</button><button class="choice" data-v="계획대로 관망">계획대로 관망</button><button class="choice" data-v="계획 이탈">계획 이탈</button></div></div>
 <div class="field"><label>결과 (선택)</label><div class="choices" data-k="outcome"><button class="choice" data-v="수익">수익</button><button class="choice" data-v="손실">손실</button><button class="choice" data-v="본전">본전</button><button class="choice" data-v="거래 없음">거래 없음</button></div></div>
-<div class="field"><label>결과와 별개로 잘한 판단</label><textarea id="good" placeholder="예: 손실이 났지만 정한 손절 기준을 지켰다."></textarea></div>
-<div class="field"><label>다음에 다르게 할 행동 한 가지</label><textarea id="change" placeholder="예: 저거래량 횡보장에서는 조건이 나올 때까지 기다린다."></textarea></div>
-<div class="field"><label>차트 사진 첨부</label><label class="photo" for="photo">＋ 사진 선택 또는 촬영<input id="photo" type="file" accept="image/*" capture="environment" hidden><div id="phototext">차트 스크린샷을 첨부할 수 있어</div><img id="preview" hidden></label></div><button class="primary" id="save">기록 저장하기</button></div></section>
+<div class="field"><label>결과와 별개로 잘한 판단</label><textarea id="good" placeholder="오늘의 예시가 표시돼"></textarea></div>
+<div class="field"><label>다음에 다르게 할 행동 한 가지</label><textarea id="change" placeholder="오늘의 예시가 표시돼"></textarea></div>
+<div class="field"><label>차트 사진 첨부</label><label class="photo" for="photo">＋ 사진 앨범에서 차트 선택<input id="photo" type="file" accept="image/*" hidden><div id="phototext">캡처해 둔 차트 이미지를 앨범에서 골라 첨부해</div><img id="preview" hidden></label></div><button class="primary" id="save">기록 저장하기</button></div></section>
 <section id="principles" hidden>
 <div class="panel"><h3>매매의 6가지 사고 기준</h3><p class="hint">외워야 할 정답이 아니라, 매매 순간 판단을 맑게 해주는 기준이야. 점수나 실천 평가 없이 필요할 때 읽고 생각하면 돼.</p>
 <div class="principle"><h4>① 매매할 때 가져야 할 사고방식</h4><p>시장은 매일 기회를 주지 않아. 내 역할은 억지로 기회를 만드는 게 아니라, 내가 이해하고 검증한 조건이 나타날 때 행동하는 거야.</p><ul><li>다른 사람의 확신보다 내 진입 근거를 확인한다.</li><li>매매하지 않는 것도 계획된 선택이다.</li><li>단순하고 반복 가능한 기준을 지킨다.</li></ul></div>
@@ -67,7 +67,7 @@ async function renderCalendar(){let a=await all(),year=shownMonth.getFullYear(),
 
 $('photo').onchange=e=>{let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{let im=new Image();im.onload=()=>{let sc=Math.min(1300/im.width,1300/im.height,1),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.7);$('preview').src=photo;$('preview').hidden=false;$('phototext').textContent='사진 첨부 완료'};im.src=rd.result};rd.readAsDataURL(f)};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['write','history','insight','principles'].forEach(k=>$(k).hidden=k!==b.dataset.tab);if(b.dataset.tab==='history')history();if(b.dataset.tab==='insight')insights()});
-$('save').onclick=async()=>{let v={date:$('date').value,decision:sel.decision||'진입',market:sel.market||'',reason:text('reason'),emotion:sel.emotion||'',confidence:+$('confidence').value,counter:text('counter'),condition:text('condition'),action:sel.action||'',outcome:sel.outcome||'',good:text('good'),change:text('change'),photo,created:Date.now()};if(![v.reason,v.counter,v.good,v.change,v.photo].some(Boolean)){alert('생각이나 관찰 내용을 하나 이상 적어줘.');return}await add(v);['reason','counter','condition','good','change'].forEach(k=>$(k).value='');$('photo').value='';$('preview').hidden=true;$('phototext').textContent='차트 스크린샷을 첨부할 수 있어';photo='';alert('기록 저장 완료!');refresh()};
+$('save').onclick=async()=>{let v={date:$('date').value,decision:sel.decision||'진입',market:sel.market||'',reason:text('reason'),emotion:sel.emotion||'',confidence:+$('confidence').value,counter:text('counter'),condition:text('condition'),action:sel.action||'',outcome:sel.outcome||'',good:text('good'),change:text('change'),photo,created:Date.now()};if(![v.reason,v.counter,v.good,v.change,v.photo].some(Boolean)){alert('생각이나 관찰 내용을 하나 이상 적어줘.');return}await add(v);['reason','counter','condition','good','change'].forEach(k=>$(k).value='');$('photo').value='';$('preview').hidden=true;$('phototext').textContent='앨범에서 차트 사진을 선택할 수 있어';photo='';alert('기록 저장 완료!');refresh()};
 async function history(){let a=await all(),w=$('entries');w.innerHTML='';if(!a.length){w.textContent='아직 기록이 없어.';return}a.forEach(v=>{let d=document.createElement('article');d.className='entry';let h=document.createElement('div');h.style.display='flex';h.style.justifyContent='space-between';let b=document.createElement('b');b.textContent=v.date+' · '+v.decision;let x=document.createElement('button');x.className='secondary';x.textContent='삭제';x.onclick=async()=>{if(confirm('삭제할까?')){await remove(v.id);history();refresh()}};h.append(b,x);d.append(h);[v.market,v.emotion,v.action,v.outcome].filter(Boolean).forEach(t=>{let z=document.createElement('span');z.className='pill';z.textContent=t;d.append(z)});[['진입 이유',v.reason],['반대 근거',v.counter],['기다릴 조건',v.condition],['잘한 판단',v.good],['다음 행동',v.change]].forEach(([k,t])=>{if(t){let p=document.createElement('p');p.textContent=k+': '+t;d.append(p)}});if(v.photo){let im=document.createElement('img');im.src=v.photo;d.append(im)}w.append(d)})}
 async function insights(){let a=await all(),w=$('patterns');w.innerHTML='';if(!a.length){w.textContent='기록이 쌓이면 반복 패턴이 나타나.';return}for(let [name,vals] of [['감정',a.map(x=>x.emotion)],['시장 상태',a.map(x=>x.market)],['행동',a.map(x=>x.action)]]){let h=document.createElement('h4');h.textContent=name;w.append(h);let c={};vals.filter(Boolean).forEach(x=>c[x]=(c[x]||0)+1);let max=Math.max(1,...Object.values(c));Object.entries(c).sort((x,y)=>y[1]-x[1]).forEach(([k,n])=>{let r=document.createElement('div');r.className='barrow';let l=document.createElement('span');l.textContent=k;l.style.minWidth='85px';let bar=document.createElement('div');bar.className='bar';let i=document.createElement('i');i.style.width=n/max*100+'%';bar.append(i);let num=document.createElement('span');num.textContent=n+'회';r.append(l,bar,num);w.append(r)})}let note=document.createElement('div');note.className='question';note.textContent='이 통계는 자기 관찰을 돕는 단서야. 횟수만으로 좋은/나쁜 트레이더라고 판단하지 마.';w.append(note)}
 function topCount(values){let c={};values.filter(Boolean).forEach(v=>c[v]=(c[v]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]||null}
@@ -90,6 +90,64 @@ function dailyPattern(a){
  $('dailyLine').textContent='오늘의 패턴: '+line;
  $('dailyBasis').textContent=`최근 7일 ${recent.length}회 분석 · 가장 자주 기록된 감정: ${emotion?emotion[0]+' ('+emotion[1]+'회)':'없음'} · 시장: ${market?market[0]+' ('+market[1]+'회)':'없음'}`;
 }
+
+// 짧은 차트 메타인지 예시는 날짜별로 바뀌어 특정 답에 생각이 고정되지 않도록 한다.
+const dailyExamples = {
+ reason: [
+  '예: 직전 고점을 넘고 거래량도 늘어나는 중이다.',
+  '예: 급등을 놓칠까 봐 지금 사고 싶다.',
+  '예: 지지 구간 반응은 있지만 아직 확인 봉은 없다.',
+  '예: 하락 추세가 끝났다고 느끼지만 근거가 충분한가?',
+  '예: 큰 양봉 뒤라 추격하고 싶은 마음이 든다.',
+  '예: 손실을 만회하고 싶어서 진입 이유를 찾는 중이다.',
+  '예: 저점이 높아지지만 저항 돌파는 아직이다.'
+ ],
+ counter: [
+  '예: 거래량은 줄고 고점 돌파도 확정되지 않았다.',
+  '예: 바로 위에 이전 매물대가 남아 있다.',
+  '예: 상승처럼 보여도 저점이 계속 낮아지고 있다.',
+  '예: 내가 보는 신호와 반대 방향의 봉이 연속으로 나왔다.',
+  '예: 변동폭이 작아 수수료를 빼면 기대 움직임이 적다.',
+  '예: 지지라고 생각한 가격을 종가 기준으로 이탈했다.',
+  '예: 진입 근거가 차트보다 방금 손실에 더 기대고 있다.'
+ ],
+ condition: [
+  '예: 직전 고점 돌파 후 되돌림 지지를 확인한다.',
+  '예: 거래량이 평균보다 회복되기 전에는 기다린다.',
+  '예: 지지 구간 아래로 마감하면 상승 가정을 취소한다.',
+  '예: 저항 돌파와 안착이 확인될 때만 다시 본다.',
+  '예: 손절 위치가 정해지지 않으면 진입하지 않는다.',
+  '예: 횡보 상단·하단 중 한쪽 이탈을 확인하고 판단한다.',
+  '예: 예상과 반대로 움직이면 이유를 붙이지 말고 관점을 접는다.'
+ ],
+ good: [
+  '예: 돌파가 확인되지 않아 진입하지 않았다.',
+  '예: 손절 기준을 바꾸지 않고 지켰다.',
+  '예: 급등을 봤지만 추격 매수를 참았다.',
+  '예: 예상과 다른 움직임을 인정하고 정리했다.',
+  '예: 거래량이 부족해 관망을 선택했다.',
+  '예: 수익보다 진입 근거와 위험을 먼저 확인했다.',
+  '예: 계획한 구간까지 기다린 뒤 판단했다.'
+ ],
+ change: [
+  '예: 다음에는 돌파 봉이 아니라 안착 여부까지 본다.',
+  '예: 진입 전에 반대 시나리오를 한 줄 적는다.',
+  '예: 거래량이 줄면 방향 예측보다 관망을 우선한다.',
+  '예: 손실 직후에는 복구 목적의 재진입을 멈춘다.',
+  '예: 지지·저항을 한 가격이 아닌 구간으로 본다.',
+  '예: 진입 전에 무효화 가격부터 정한다.',
+  '예: 놓친 움직임은 쫓지 않고 다음 구조를 기다린다.'
+ ]
+};
+function setDailyExamples(){
+ const keys = Object.keys(dailyExamples);
+ const day = Math.floor(Date.now()/86400000);
+ keys.forEach((key, offset) => {
+  const el = $(key);
+  if (el) el.placeholder = dailyExamples[key][(day + offset * 2) % dailyExamples[key].length];
+ });
+}
+
 const dailyThoughts=[
 '지금 진입하고 싶은 이유는 확인된 근거인가, 단지 움직임을 놓치기 싫은 마음인가?',
 '손실이 나더라도 지금 정한 위험 한도를 지킬 수 있는 진입인가?',
@@ -98,7 +156,21 @@ const dailyThoughts=[
 '한 번의 승패가 아니라 같은 기준을 반복했을 때의 기대값을 생각하고 있는가?',
 '두려움이나 탐욕을 느끼고 있다면, 그 감정과 실제 진입 근거를 분리했는가?'
 ];
-function setDailyThought(){let n=Math.floor(Date.now()/86400000)%dailyThoughts.length;$('trainingLine').textContent='오늘의 생각: '+dailyThoughts[n]}
+function setDailyThought(){
+ let n=Math.floor(Date.now()/86400000)%dailyThoughts.length;
+ $('trainingLine').textContent='오늘의 생각: '+dailyThoughts[n];
+ const pauses=[
+  '내가 보는 움직임은 실제 가격 구조일까, 내가 바라는 방향일까?',
+  '이 진입 근거가 사라지는 가격은 어디일까?',
+  '지금 봉 하나에 과도한 의미를 부여하고 있지는 않을까?',
+  '거래량은 가격 움직임을 뒷받침하고 있을까?',
+  '진입하지 않아도 되는 조건을 스스로 허용하고 있을까?',
+  '손실을 만회하려는 마음이 차트 해석을 바꾸고 있지는 않을까?',
+  '반대 방향으로 움직여도 지금 판단을 설명할 수 있을까?'
+ ];
+ if($('pauseQuestion')) $('pauseQuestion').textContent='오늘의 멈춤 질문: '+pauses[n % pauses.length];
+ setDailyExamples();
+}
 async function refresh(){let a=await all();setDailyThought();dailyPattern(a);let today=new Date().toLocaleDateString('en-CA');$('todayCount').textContent='오늘 복기 '+a.filter(x=>x.date===today).length+'회 기록했어';renderCalendar();$('count').textContent=a.length;$('wait').textContent=a.filter(x=>x.decision==='관망'||x.decision==='복기만').length;let r=a.filter(x=>['계획대로 진입','계획대로 관망','충동 진입','계획 이탈'].includes(x.action));$('rate').textContent=(r.length?Math.round(r.filter(x=>x.action.startsWith('계획대로')).length/r.length*100):0)+'%'}
 $('backup').onclick=async()=>{let blob=new Blob([JSON.stringify(await all(),null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='매매메타인지_백업.json';a.click();URL.revokeObjectURL(u)};
 openDB().then(refresh).catch(()=>alert('Safari에서 다시 열어줘.'));

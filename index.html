@@ -102,5 +102,5 @@ function setDailyThought(){let n=Math.floor(Date.now()/86400000)%dailyThoughts.l
 async function refresh(){let a=await all();setDailyThought();dailyPattern(a);let today=new Date().toLocaleDateString('en-CA');$('todayCount').textContent='오늘 복기 '+a.filter(x=>x.date===today).length+'회 기록했어';renderCalendar();$('count').textContent=a.length;$('wait').textContent=a.filter(x=>x.decision==='관망'||x.decision==='복기만').length;let r=a.filter(x=>['계획대로 진입','계획대로 관망','충동 진입','계획 이탈'].includes(x.action));$('rate').textContent=(r.length?Math.round(r.filter(x=>x.action.startsWith('계획대로')).length/r.length*100):0)+'%'}
 $('backup').onclick=async()=>{let blob=new Blob([JSON.stringify(await all(),null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='매매메타인지_백업.json';a.click();URL.revokeObjectURL(u)};
 openDB().then(refresh).catch(()=>alert('Safari에서 다시 열어줘.'));
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>reg.update()).catch(()=>{});});}
 </script></body></html>

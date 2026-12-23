@@ -1,10 +1,10 @@
 {
-  "name": "복기 스터디",
-  "short_name": "복기 스터디",
+  "name": "매매 메타인지",
+  "short_name": "매매 메타인지",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#080d19",
-  "theme_color": "#0d1221",
+  "theme_color": "#0b1020",
   "lang": "ko",
   "icons": [
     {

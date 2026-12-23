@@ -1,111 +1,65 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d1221">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="복기 스터디">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>복기 스터디</title>
-<style>
-:root{color-scheme:dark;--bg:#080d19;--panel:#101728;--muted:#9aa7bb;--green:#10b98b;--purple:#b49aff;--orange:#f0a34c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7fb;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));}
-main{max-width:620px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 14px}.top h1{font-size:23px;margin:0}.sub{color:var(--muted);font-size:13px}.hero{background:linear-gradient(145deg,#171b31,#101728);border:1px solid #222b40;border-radius:22px;padding:22px 18px;text-align:center;margin-bottom:14px}.complete{font-size:13px;color:#67d9b6;margin-bottom:15px}.hero h2{font-size:22px;margin:0 0 9px}.hero .big{font-size:19px;color:var(--purple);font-weight:750;margin:0 0 7px}.hero p{color:#aab4c5;margin:0;font-size:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.stat{padding:15px;border-radius:15px;text-align:center}.stat strong{display:block;font-size:22px}.stat span{font-size:12px;opacity:.8}.total{background:#073b35;color:#70e2c1}.streak{background:#48271d;color:#ffc16b}.section{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.section h3{margin:0;font-size:18px}.monthnav{display:flex;align-items:center;gap:12px;color:#cbd4e2}.monthnav button{background:#202b3e;border:0;color:white;border-radius:9px;padding:6px 11px;font-size:18px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.weekday{text-align:center;color:#9ba8bb;font-size:12px;padding:5px 0}.day{min-height:48px;border-radius:12px;background:#1b2638;display:flex;align-items:center;justify-content:center;font-size:14px;color:#c9d2e0;position:relative}.day.done{background:#0eae83;color:white;font-weight:700}.day.today{outline:2px solid #b49aff;outline-offset:1px}.day.blank{background:transparent}.day small{position:absolute;bottom:3px;font-size:9px;opacity:.8}.panel{background:var(--panel);border:1px solid #202b40;border-radius:18px;padding:16px;margin-top:14px}.panel h3{margin:0 0 14px;font-size:17px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:12px;color:#aab6c9;margin-bottom:6px}input,select,textarea{width:100%;border:1px solid #303d55;background:#0b1220;color:#f5f7fb;border-radius:11px;padding:12px;font-size:15px;min-width:0}textarea{resize:vertical;min-height:68px}.full{grid-column:1/-1}.primary{width:100%;border:0;background:#10b98b;color:#06251d;font-weight:800;border-radius:13px;padding:14px;font-size:16px;margin-top:12px}.secondary{border:1px solid #35435c;background:#182338;color:#dce5f3;border-radius:10px;padding:9px 12px}.records{display:flex;flex-direction:column;gap:8px}.record{background:#0b1220;border-radius:12px;padding:12px;display:flex;justify-content:space-between;gap:12px}.record b{font-size:14px}.record small{display:block;color:#9ba8bb;margin-top:4px}.record button{border:0;background:transparent;color:#f18b8b;font-size:12px}.empty{color:#8f9bb0;text-align:center;padding:15px;font-size:13px}.foot{color:#748198;font-size:11px;text-align:center;margin:18px 0 5px;line-height:1.5}
-</style>
-</head>
-<body>
-<main>
-  <div class="top"><div><h1>복기 스터디</h1><div class="sub">매일 쌓이는 나의 공부 기록</div></div><button class="secondary" id="todayBtn">오늘 기록</button></div>
-  <section class="hero">
-    <div class="complete" id="completeLabel">● 오늘의 스터디</div>
-    <h2 id="heroTitle">오늘도 한 걸음 성장하기</h2>
-    <div class="big" id="heroPages">오늘 복기 0장 공부했어</div>
-    <p id="heroTime">기록을 추가하면 공부 시간이 표시돼</p>
-  </section>
-  <div class="stats">
-    <div class="stat total"><strong id="totalDays">0일</strong><span>총 완료</span></div>
-    <div class="stat streak"><strong id="streakDays">0일</strong><span>연속 기록</span></div>
-  </div>
-  <div class="section"><h3 id="monthTitle">월간 스터디 달력</h3><div class="monthnav"><button id="prevMonth" aria-label="이전 달">‹</button><button id="nextMonth" aria-label="다음 달">›</button></div></div>
-  <div class="calendar" id="calendar"></div>
-  <section class="panel" id="entryPanel">
-    <h3>오늘 공부 기록 추가</h3>
-    <div class="formgrid">
-      <div><label for="date">날짜</label><input id="date" type="date"></div>
-      <div><label for="subject">공부 종류</label><select id="subject"><option>복기</option><option>차트 공부</option><option>홀덤</option><option>독서</option><option>기타</option></select></div>
-      <div><label for="pages">공부한 장수</label><input id="pages" type="number" min="0" step="1" placeholder="예: 37"></div>
-      <div><label for="minutes">공부 시간 (분)</label><input id="minutes" type="number" min="0" step="1" placeholder="예: 40"></div>
-      <div class="full"><label for="memo">메모 (선택)</label><textarea id="memo" placeholder="오늘 공부하며 알게 된 점..."></textarea></div>
-    </div>
-    <button class="primary" id="saveBtn">공부 기록 저장하기</button>
-  </section>
-  <section class="panel">
-    <div class="section" style="margin:0 0 12px"><h3 id="recordsTitle">선택한 날짜 기록</h3><span class="sub" id="daySummary"></span></div>
-    <div class="records" id="records"></div>
-  </section>
-  <div class="foot">기록은 현재 아이폰 브라우저에 저장됩니다.<br>브라우저 데이터 삭제 또는 기기 변경 시 기록이 사라질 수 있으니 주기적으로 백업하세요.</div>
-</main>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1020"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="매매 메타인지"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>매매 메타인지</title><style>
+:root{color-scheme:dark;--bg:#080d19;--p:#111a2b;--line:#26334b;--muted:#9ba9bf;--green:#13b98b;--purple:#b69aff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f6fb;font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom))}main{max-width:650px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 2px}.top h1{font-size:23px;margin:0}.muted,.hint{color:var(--muted);font-size:12px;line-height:1.5}.hero,.panel{background:var(--p);border:1px solid var(--line);border-radius:19px;padding:17px;margin:12px 0}.hero{background:linear-gradient(145deg,#1a2038,#111a2b)}.hero h2{font-size:22px}.hero p{color:#b3bfd0;line-height:1.5}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#103b35;padding:12px 4px;border-radius:13px;text-align:center}.stat:nth-child(2){background:#302448}.stat:nth-child(3){background:#3b291e}.stat b{display:block;font-size:20px}.stat span{font-size:10px;color:#cbd5e4}.tabs{display:flex;gap:7px;overflow:auto;margin:15px 0}.tab,.secondary{white-space:nowrap;border:1px solid #394761;background:#111a2b;color:#dce5f3;padding:10px 12px;border-radius:11px}.tab.active{background:#17463e;border-color:#20a987}.panel h3{font-size:17px;margin:0 0 8px}.field{margin:13px 0}.field label{display:block;color:#c3cede;font-size:13px;margin-bottom:7px}.field input,.field textarea{width:100%;background:#0a1221;color:white;border:1px solid #34425c;border-radius:11px;padding:12px;font-size:15px}.field textarea{min-height:68px;line-height:1.5}.choices{display:flex;flex-wrap:wrap;gap:7px}.choice{border:1px solid #394761;border-radius:20px;padding:8px 10px;color:#cbd5e4;font-size:12px;background:#0b1424}.choice.selected{background:#17463e;border-color:#20a987;color:#a0f1d9}.primary{width:100%;border:0;border-radius:13px;padding:14px;background:var(--green);color:#06271f;font-weight:800;font-size:16px}.question{background:#17233a;border-left:3px solid var(--purple);padding:11px;border-radius:8px;color:#d9d2ff;font-size:13px;line-height:1.5;margin:10px 0}.photo{display:block;border:1px dashed #53627d;border-radius:13px;padding:14px;text-align:center;color:#b9c5d7}.photo img,.entry img{max-width:100%;max-height:230px;object-fit:contain;border-radius:10px;margin-top:10px}.entry{background:#0a1221;border-radius:13px;padding:13px;margin:8px 0}.entry p{font-size:13px;line-height:1.5;white-space:pre-wrap}.pill{display:inline-block;background:#203049;border-radius:20px;padding:4px 8px;font-size:11px;margin:3px}.barrow{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:12px}.bar{height:8px;background:#24334b;border-radius:8px;flex:1;overflow:hidden}.bar i{display:block;height:100%;background:#13b98b}.foot{text-align:center;color:#718098;font-size:11px;line-height:1.5;margin:18px}
+</style></head><body><main><header class="top"><div><h1>매매 메타인지</h1><div class="muted">수익보다 판단 과정을 훈련하는 기록장</div></div><button class="secondary" id="backup">백업</button></header>
+<section class="hero"><div style="color:#70dfc1">오늘의 훈련</div><h2>내 생각을 한 발 떨어져 관찰하기</h2><p>돈을 벌고 싶어서 진입하는 걸까, 실제 기회가 보여서 진입하는 걸까? 결과보다 근거와 행동을 기록하자.</p></section>
+<section class="panel" id="dailyPattern"><h3>오늘의 패턴 한 줄</h3><p id="dailyLine" style="font-size:15px;line-height:1.65;margin:8px 0">기록이 쌓이면 반복되는 생각과 행동을 한 문장으로 정리해 줄게.</p><div class="hint" id="dailyBasis">최근 기록을 바탕으로 자동 분석해.</div></section>
+<div class="stats"><div class="stat"><b id="count">0</b><span>기록 세션</span></div><div class="stat"><b id="wait">0</b><span>관망/복기</span></div><div class="stat"><b id="rate">0%</b><span>계획 준수율</span></div></div>
+<nav class="tabs"><button class="tab active" data-tab="write">기록하기</button><button class="tab" data-tab="history">기록 모아보기</button><button class="tab" data-tab="insight">내 패턴 발견</button></nav>
+<section id="write"><div class="panel"><h3>① 진입 전 — 내 상태 관찰</h3><p class="hint">진입 버튼을 누르기 전에 기록해. 진입하지 않는 날도 중요한 훈련이야.</p>
+<div class="field"><label>날짜</label><input id="date" type="date"></div>
+<div class="field"><label>오늘의 선택</label><div class="choices" data-k="decision"><button class="choice selected" data-v="진입">진입</button><button class="choice" data-v="관망">관망</button><button class="choice" data-v="복기만">복기만</button></div></div>
+<div class="field"><label>시장 상태</label><div class="choices" data-k="market"><button class="choice" data-v="추세">추세</button><button class="choice" data-v="횡보">횡보</button><button class="choice" data-v="저거래량">저거래량</button><button class="choice" data-v="변동성 큼">변동성 큼</button><button class="choice" data-v="불명확">불명확</button></div></div>
+<div class="field"><label>왜 지금 진입하고 싶지?</label><textarea id="reason" placeholder="예: 오를 것 같은 느낌. 어떤 근거를 보고 그렇게 느꼈지?"></textarea></div>
+<div class="field"><label>지금 느끼는 감정</label><div class="choices" data-k="emotion"><button class="choice" data-v="차분함">차분함</button><button class="choice" data-v="불안">불안</button><button class="choice" data-v="조급함">조급함</button><button class="choice" data-v="흥분">흥분</button><button class="choice" data-v="복구 욕구">복구 욕구</button><button class="choice" data-v="FOMO">FOMO</button><button class="choice" data-v="지루함">지루함</button></div></div>
+<div class="field"><label>내 확신 정도: <span id="confout">5점</span></label><input id="confidence" type="range" min="1" max="10" value="5"></div>
+<div class="field"><label>내 판단을 반박하는 근거는?</label><textarea id="counter" placeholder="예: 거래량이 부족하고 가격이 횡보 중이다."></textarea></div>
+<div class="field"><label>기다릴 조건 / 진입 무효 조건</label><textarea id="condition" placeholder="예: 거래량 회복 전에는 진입하지 않는다."></textarea></div>
+<div class="question">멈춤 질문: 내가 지금 느끼는 것은 시장의 신호일까, 내 욕구일까?</div></div>
+<div class="panel"><h3>② 매매 후 — 결과와 판단 분리</h3><p class="hint">수익이어도 과정이 나쁠 수 있고, 손실이어도 판단 과정은 좋을 수 있어.</p>
+<div class="field"><label>실제 행동</label><div class="choices" data-k="action"><button class="choice" data-v="계획대로 진입">계획대로 진입</button><button class="choice" data-v="충동 진입">충동 진입</button><button class="choice" data-v="계획대로 관망">계획대로 관망</button><button class="choice" data-v="계획 이탈">계획 이탈</button></div></div>
+<div class="field"><label>결과 (선택)</label><div class="choices" data-k="outcome"><button class="choice" data-v="수익">수익</button><button class="choice" data-v="손실">손실</button><button class="choice" data-v="본전">본전</button><button class="choice" data-v="거래 없음">거래 없음</button></div></div>
+<div class="field"><label>결과와 별개로 잘한 판단</label><textarea id="good" placeholder="예: 손실이 났지만 정한 손절 기준을 지켰다."></textarea></div>
+<div class="field"><label>다음에 다르게 할 행동 한 가지</label><textarea id="change" placeholder="예: 저거래량 횡보장에서는 조건이 나올 때까지 기다린다."></textarea></div>
+<div class="field"><label>차트 사진 첨부</label><label class="photo" for="photo">＋ 사진 선택 또는 촬영<input id="photo" type="file" accept="image/*" capture="environment" hidden><div id="phototext">차트 스크린샷을 첨부할 수 있어</div><img id="preview" hidden></label></div><button class="primary" id="save">기록 저장하기</button></div></section>
+<section id="history" hidden><div class="panel"><h3>내 기록</h3><div id="entries"></div></div></section>
+<section id="insight" hidden><div class="panel"><h3>내 반복 패턴</h3><p class="hint">반복 횟수는 단서일 뿐, 성격이나 실력의 확정적인 점수가 아니야.</p><div id="patterns"></div></div><div class="panel"><h3>매일 스스로에게 던질 질문</h3><div class="question">① 내가 사실이라고 믿는 것과 실제로 확인된 사실은 어떻게 다르지?</div><div class="question">② 감정이 판단에 개입했다는 신호를 알아차렸나?</div><div class="question">③ 아무것도 하지 않는 선택도 계획된 행동이었나?</div><div class="question">④ 결과가 반대였어도 같은 판단을 내렸을까?</div><div class="question">⑤ 다음번에 관찰할 행동 신호 하나는 무엇일까?</div></div></section>
+<div class="foot">기록과 차트 사진은 이 아이폰의 브라우저 저장공간에 보관돼. 백업 버튼으로 JSON 파일을 주기적으로 저장해 둬. GitHub로 공부 기록이나 사진을 전송하지 않아.</div></main>
 <script>
-const KEY='bokgi-study-v1';
-let entries=JSON.parse(localStorage.getItem(KEY)||'[]');
-let view=new Date(), selected=iso(new Date());
-const $=id=>document.getElementById(id);
-function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
-function dayEntries(day){return entries.filter(e=>e.date===day)}
-function sums(list){return list.reduce((a,e)=>({pages:a.pages+(+e.pages||0),minutes:a.minutes+(+e.minutes||0)}),{pages:0,minutes:0})}
-function render(){
- const today=iso(new Date()), todayList=dayEntries(today), ts=sums(todayList);
- $('completeLabel').textContent=todayList.length?'✓ 오늘 스터디 완료!':'● 오늘의 스터디';
- $('heroTitle').textContent=todayList.length?'오늘 스터디 완료!':'오늘도 한 걸음 성장하기';
- $('heroPages').textContent=`오늘 복기 ${ts.pages}장 공부했어`;
- $('heroTime').textContent=ts.minutes?`총 ${ts.minutes}분 공부했어 · 장당 평균 ${ts.pages?Math.floor(ts.minutes*60/ts.pages/60)+'분 '+Math.floor((ts.minutes*60/ts.pages)%60)+'초':'-'} 걸렸어`:'기록을 추가하면 공부 시간이 표시돼';
- const days=[...new Set(entries.map(e=>e.date))].sort();
- $('totalDays').textContent=days.length+'일';
- let streak=0, cursor=new Date(); 
- while(dayEntries(iso(cursor)).length){streak++;cursor.setDate(cursor.getDate()-1)}
- $('streakDays').textContent=streak+'일';
- renderCalendar();renderRecords();
-}
-function renderCalendar(){
- const y=view.getFullYear(),m=view.getMonth(),first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
- $('monthTitle').textContent=`${y}년 ${m+1}월 스터디 달력`;
- const cal=$('calendar');cal.innerHTML='';
- ['일','월','화','수','목','금','토'].forEach(w=>{let el=document.createElement('div');el.className='weekday';el.textContent=w;cal.append(el)});
- for(let i=0;i<first;i++){let el=document.createElement('div');el.className='day blank';cal.append(el)}
- for(let d=1;d<=last;d++){
-  const key=iso(new Date(y,m,d)), list=dayEntries(key), el=document.createElement('button');
-  el.className='day'+(list.length?' done':'')+(key===iso(new Date())?' today':'');el.textContent=d+(list.length?' ✓':'');
-  el.style.border='0';el.addEventListener('click',()=>{selected=key;$('date').value=key;renderRecords()});cal.append(el);
+const DB='meta-trading-v2',S='sessions';let db,photo='',sel={decision:'진입'};const $=x=>document.getElementById(x);
+function openDB(){return new Promise((ok,no)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(S,{keyPath:'id',autoIncrement:true});r.onsuccess=()=>{db=r.result;ok()};r.onerror=()=>no(r.error)})}
+function all(){return new Promise((ok,no)=>{let r=db.transaction(S).objectStore(S).getAll();r.onsuccess=()=>ok(r.result.sort((a,b)=>b.created-a.created));r.onerror=()=>no(r.error)})}
+function add(v){return new Promise((ok,no)=>{let r=db.transaction(S,'readwrite').objectStore(S).add(v);r.onsuccess=ok;r.onerror=()=>no(r.error)})}
+function remove(id){return new Promise(ok=>{let r=db.transaction(S,'readwrite').objectStore(S).delete(id);r.onsuccess=ok})}
+function text(id){return $(id).value.trim()}
+document.querySelectorAll('.choices').forEach(g=>g.onclick=e=>{let b=e.target.closest('.choice');if(!b)return;g.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');sel[g.dataset.k]=b.dataset.v});
+$('confidence').oninput=()=>$('confout').textContent=$('confidence').value+'점';$('date').value=new Date().toLocaleDateString('en-CA');
+$('photo').onchange=e=>{let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{let im=new Image();im.onload=()=>{let sc=Math.min(1300/im.width,1300/im.height,1),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.7);$('preview').src=photo;$('preview').hidden=false;$('phototext').textContent='사진 첨부 완료'};im.src=rd.result};rd.readAsDataURL(f)};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['write','history','insight'].forEach(k=>$(k).hidden=k!==b.dataset.tab);if(b.dataset.tab==='history')history();if(b.dataset.tab==='insight')insights()});
+$('save').onclick=async()=>{let v={date:$('date').value,decision:sel.decision||'진입',market:sel.market||'',reason:text('reason'),emotion:sel.emotion||'',confidence:+$('confidence').value,counter:text('counter'),condition:text('condition'),action:sel.action||'',outcome:sel.outcome||'',good:text('good'),change:text('change'),photo,created:Date.now()};if(![v.reason,v.counter,v.good,v.change,v.photo].some(Boolean)){alert('생각이나 관찰 내용을 하나 이상 적어줘.');return}await add(v);['reason','counter','condition','good','change'].forEach(k=>$(k).value='');$('photo').value='';$('preview').hidden=true;$('phototext').textContent='차트 스크린샷을 첨부할 수 있어';photo='';alert('기록 저장 완료!');refresh()};
+async function history(){let a=await all(),w=$('entries');w.innerHTML='';if(!a.length){w.textContent='아직 기록이 없어.';return}a.forEach(v=>{let d=document.createElement('article');d.className='entry';let h=document.createElement('div');h.style.display='flex';h.style.justifyContent='space-between';let b=document.createElement('b');b.textContent=v.date+' · '+v.decision;let x=document.createElement('button');x.className='secondary';x.textContent='삭제';x.onclick=async()=>{if(confirm('삭제할까?')){await remove(v.id);history();refresh()}};h.append(b,x);d.append(h);[v.market,v.emotion,v.action,v.outcome].filter(Boolean).forEach(t=>{let z=document.createElement('span');z.className='pill';z.textContent=t;d.append(z)});[['진입 이유',v.reason],['반대 근거',v.counter],['기다릴 조건',v.condition],['잘한 판단',v.good],['다음 행동',v.change]].forEach(([k,t])=>{if(t){let p=document.createElement('p');p.textContent=k+': '+t;d.append(p)}});if(v.photo){let im=document.createElement('img');im.src=v.photo;d.append(im)}w.append(d)})}
+async function insights(){let a=await all(),w=$('patterns');w.innerHTML='';if(!a.length){w.textContent='기록이 쌓이면 반복 패턴이 나타나.';return}for(let [name,vals] of [['감정',a.map(x=>x.emotion)],['시장 상태',a.map(x=>x.market)],['행동',a.map(x=>x.action)]]){let h=document.createElement('h4');h.textContent=name;w.append(h);let c={};vals.filter(Boolean).forEach(x=>c[x]=(c[x]||0)+1);let max=Math.max(1,...Object.values(c));Object.entries(c).sort((x,y)=>y[1]-x[1]).forEach(([k,n])=>{let r=document.createElement('div');r.className='barrow';let l=document.createElement('span');l.textContent=k;l.style.minWidth='85px';let bar=document.createElement('div');bar.className='bar';let i=document.createElement('i');i.style.width=n/max*100+'%';bar.append(i);let num=document.createElement('span');num.textContent=n+'회';r.append(l,bar,num);w.append(r)})}let note=document.createElement('div');note.className='question';note.textContent='이 통계는 자기 관찰을 돕는 단서야. 횟수만으로 좋은/나쁜 트레이더라고 판단하지 마.';w.append(note)}
+function topCount(values){let c={};values.filter(Boolean).forEach(v=>c[v]=(c[v]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]||null}
+function dailyPattern(a){
+ let recent=a.filter(x=>{let age=(Date.now()-new Date((x.date||'1970-01-01')+'T12:00:00').getTime())/86400000;return age>=-0.5&&age<=7.5});
+ if(recent.length<3){$('dailyLine').textContent='아직 패턴을 단정하기엔 기록이 적어. 7일 안에 3회 이상 기록하면 반복 신호를 찾아줄게.';$('dailyBasis').textContent=`최근 7일 기록 ${recent.length}회 · 최소 3회부터 요약`;return}
+ let emotion=topCount(recent.map(x=>x.emotion)),market=topCount(recent.map(x=>x.market)),action=topCount(recent.map(x=>x.action)),decision=topCount(recent.map(x=>x.decision));
+ let line='';
+ if(emotion&&emotion[1]>=2&&['조급함','FOMO','지루함','복구 욕구','불안','흥분'].includes(emotion[0])){
+   line=`최근에는 '${emotion[0]}' 상태가 자주 나타났어${market?' · 특히 '+market[0]+' 시장 기록을 함께 살펴봐.':'.'} 그 감정이 행동을 재촉했는지 다음 기록에서 확인해 봐.`;
+ } else if(action&&action[1]>=2&&['충동 진입','계획 이탈'].includes(action[0])){
+   line=`반복 신호: '${action[0]}'이 가장 자주 기록됐어. 진입 직전의 이유와 기다릴 조건을 다시 비교해 봐.`;
+ } else if(decision&&decision[0]==='관망'&&decision[1]>=2){
+   line=`최근에는 관망 선택이 반복되고 있어. 기회를 놓쳤다는 느낌보다, 관망 기준을 지켰는지 확인해 봐.`;
+ } else if(market&&market[1]>=2){
+   line=`최근 기록에서 '${market[0]}' 시장이 자주 등장해. 이 환경에서 네 감정과 진입 행동이 어떻게 달라지는지 비교해 봐.`;
+ } else {
+   line=`아직 뚜렷한 반복 패턴은 없어. '${emotion?emotion[0]:'감정'}', '${market?market[0]:'시장 상태'}', 실제 행동을 계속 기록해 차이를 관찰해 봐.`;
  }
+ $('dailyLine').textContent=line;
+ $('dailyBasis').textContent=`최근 7일 ${recent.length}회 분석 · 가장 자주 기록된 감정: ${emotion?emotion[0]+' ('+emotion[1]+'회)':'없음'} · 시장: ${market?market[0]+' ('+market[1]+'회)':'없음'}`;
 }
-function renderRecords(){
- $('recordsTitle').textContent=selected+' 기록';
- const list=dayEntries(selected), total=sums(list);$('daySummary').textContent=list.length?`${total.pages}장 · ${total.minutes}분`:'';
- const wrap=$('records');wrap.innerHTML='';
- if(!list.length){wrap.innerHTML='<div class="empty">이 날짜에는 아직 기록이 없어.</div>';return}
- list.forEach(e=>{
-  const div=document.createElement('div');div.className='record';
-  const left=document.createElement('div'), b=document.createElement('b'), small=document.createElement('small');
-  b.textContent=`${e.subject} · ${e.pages||0}장 · ${e.minutes||0}분`;small.textContent=e.memo||'메모 없음';left.append(b,small);
-  const del=document.createElement('button');del.textContent='삭제';del.onclick=()=>{if(confirm('이 기록을 삭제할까?')){entries=entries.filter(x=>x.id!==e.id);save()}};
-  div.append(left,del);wrap.append(div);
- });
-}
-$('saveBtn').onclick=()=>{
- const date=$('date').value||iso(new Date()), pages=Math.max(0,Number($('pages').value)||0), minutes=Math.max(0,Number($('minutes').value)||0);
- if(!pages&&!minutes&&!$('memo').value.trim()){alert('공부한 장수, 시간 또는 메모 중 하나는 입력해줘.');return}
- entries.push({id:Date.now()+Math.random(),date,subject:$('subject').value,pages,minutes,memo:$('memo').value.trim()});
- selected=date;view=new Date(date+'T12:00:00');$('pages').value='';$('minutes').value='';$('memo').value='';save();
-};
-$('prevMonth').onclick=()=>{view.setMonth(view.getMonth()-1);renderCalendar()};
-$('nextMonth').onclick=()=>{view.setMonth(view.getMonth()+1);renderCalendar()};
-$('todayBtn').onclick=()=>{selected=iso(new Date());view=new Date();$('date').value=selected;renderCalendar();renderRecords();$('entryPanel').scrollIntoView({behavior:'smooth'})};
-$('date').value=selected;
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-render();
-</script>
-</body></html>
+async function refresh(){let a=await all();dailyPattern(a);$('count').textContent=a.length;$('wait').textContent=a.filter(x=>x.decision==='관망'||x.decision==='복기만').length;let r=a.filter(x=>['계획대로 진입','계획대로 관망','충동 진입','계획 이탈'].includes(x.action));$('rate').textContent=(r.length?Math.round(r.filter(x=>x.action.startsWith('계획대로')).length/r.length*100):0)+'%'}
+$('backup').onclick=async()=>{let blob=new Blob([JSON.stringify(await all(),null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='매매메타인지_백업.json';a.click();URL.revokeObjectURL(u)};
+openDB().then(refresh).catch(()=>alert('Safari에서 다시 열어줘.'));
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
